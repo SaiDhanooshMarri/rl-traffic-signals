@@ -1,0 +1,114 @@
+# Traffic Signals That Clear a Path
+
+**One learned policy runs every traffic light in a city grid. It cuts average car delay by about a quarter and gets ambulances through almost without stopping.**
+
+![Same rush hour, max-pressure (left) vs the learned policy (right)](media/signals_compare.gif)
+
+Traffic lights in most cities either run fixed timing plans or react to local queues. Neither of these knows an ambulance is coming unless a separate pre-emption system overrides it. This project trains a single policy that does both jobs: keep everyday traffic flowing, and open a corridor when an emergency vehicle approaches.
+
+| | |
+|---|---|
+| **Network** | 3 × 3 grid of signalised intersections, 200 m blocks (tested on 4 × 4 too) |
+| **Simulator** | Own traffic model in Python: links with free-flow travel, stop-line queues, spillback, saturation flow, yellow intervals |
+| **Learning** | PPO (Stable-Baselines3), one policy shared by all intersections |
+| **Traffic** | Edge arrivals with a 30-minute morning peak, mostly straight with 20 % turns, an ambulance every ~2 minutes |
+| **Hardware** | One laptop CPU, about 11 minutes of training |
+
+---
+
+## How it works
+
+**Simulator** (`sim.py`):
+- Each road link carries cars at 12 m/s, then into a first-in-first-out queue at the stop line.
+- A green light lets one car through every 2 s per approach. A full downstream link blocks the queue (spillback), so jams can spread back through the grid.
+- Switching phase costs 3 s of yellow/all-red.
+- Ambulances drive in the same lanes. They can only move when the cars ahead of them move, so the lights have to clear the queue in front of them early.
+
+**Agents** (`agents.py`):
+- Every intersection is an agent, and all of them share one neural network (parameter sharing). The 3 × 3 grid gives 9 training samples per decision, and the same policy can run a grid of any size.
+- Every 10 s, each agent chooses which direction gets green.
+- It sees only local information: its own queues, the cars still driving towards it, how full the roads it feeds are, its current phase, and how close any ambulance is on each approach.
+- Its reward is minus the cars waiting at its stop lines, with a large extra penalty for every second an ambulance waits.
+
+**Baselines:**
+- **Fixed-time:** 20 s per direction, with a green-wave offset along the main axis.
+- **Max-pressure:** the textbook adaptive controller. It gives green to the direction with the most queued cars minus downstream load, with a small margin against flapping.
+- **Max-pressure + pre-emption:** max-pressure, plus a hard rule that gives green to any approach an ambulance is on. This is roughly how real emergency pre-emption works.
+
+## Results
+
+10 held-out rush hours per traffic level (seeds never used in training), 30 simulated minutes each.
+
+| Traffic | Controller | Mean car delay | Mean ambulance delay | Worst ambulance delay |
+|---|---|---|---|---|
+| Light | Fixed-time | 35.3 s | 35.5 s | 62.1 s |
+| | Max-pressure | 33.7 s | 32.4 s | 87.5 s |
+| | Max-pressure + pre-emption | 34.0 s | 1.8 s | 6.0 s |
+| | **Learned** | **23.6 s** | **1.5 s** | **4.9 s** |
+| Medium | Fixed-time | 41.1 s | 39.2 s | 76.3 s |
+| | Max-pressure | 41.1 s | 38.2 s | 83.5 s |
+| | Max-pressure + pre-emption | 41.7 s | 3.5 s | 17.9 s |
+| | **Learned** | **31.0 s** | **2.8 s** | **13.2 s** |
+| Heavy | Fixed-time | 67.4 s | 58.2 s | 140.2 s |
+| | Max-pressure | 78.8 s | 69.4 s | 172.9 s |
+| | Max-pressure + pre-emption | 77.3 s | 18.0 s | 67.8 s |
+| | **Learned** | **53.3 s** | **11.6 s** | **49.6 s** |
+| Medium, **4 × 4 grid** (never trained on) | Max-pressure + pre-emption | 59.3 s | 7.4 s | 31.1 s |
+| | **Learned** | **41.9 s** | **4.4 s** | **19.8 s** |
+
+What this shows:
+- **Everyday traffic:** the learned policy cuts mean car delay by 25-31 % compared with the best baseline at every traffic level.
+- **Ambulances:**
+  - Without a pre-emption rule, an ambulance loses 30-70 s per trip, the same as any car.
+  - The learned policy gets ambulances through slightly faster than the hard pre-emption rule (1.5-11.6 s vs 1.8-18.0 s), while it also cuts everyone else's delay.
+  - Its ambulance input is a distance, not an on/off flag, so it can start serving an approach before the ambulance reaches the queue. I haven't yet measured how much of the gain comes from that.
+- **Generalisation:** the policy was trained only on 3 × 3 grids, yet it beats the baseline on a 4 × 4 grid. Each agent only sees its own corner of the city, so the policy carries over to bigger grids.
+
+Delay is the travel time minus the free-flow time. Cars still in the network at the end count with their delay so far.
+
+## Honest limits
+
+- **Simple traffic model.** This is my own queue-based model, not a microscopic simulator like SUMO. It has no lane changes, no separate turn lanes or turn phases, and no pedestrians.
+- **Untuned baselines.** Max-pressure uses one fixed switching margin and the fixed-time plan one 40 s cycle. Tuned versions would narrow the gap, though probably not close it.
+- **Perfect ambulance sensing.** Ambulance positions are assumed known (as with a GPS-based priority system); real detection has gaps and latency.
+- **No ambulance routing.** Ambulances follow random routes. Choosing the route together with the lights is the natural next step.
+
+## Next
+
+- Move to SUMO for lane-level realism, and check that the ranking holds.
+- Choose the ambulance's route jointly with the lights.
+- Plug into the Robot City project, where the self-driving ambulance gets its green corridor from these lights.
+
+## Files
+
+```
+sim.py         traffic model: grid, links, queues, spillback, signals, ambulances, delay metrics
+agents.py      multi-agent wrapper (all intersections share one policy), baselines, evaluation
+train.py       PPO training (resumable) and the comparison table
+render.py      side-by-side video of two controllers on the identical rush hour
+results/       comparison.json
+runs/ppo/      trained policy (final.zip)
+media/         GIF and still
+videos/        full comparison video
+```
+
+```
+pip install -r requirements.txt
+python train.py --eval-only     # reproduce the table with the saved policy
+python train.py                 # train from scratch (about 11 min on a laptop CPU)
+python render.py                # the comparison video
+```
+
+## Credits and concepts used
+
+All code is original. Ideas from others:
+- Max-pressure signal control: Varaiya 2013.
+- Pressure-style rewards for learned signal control: Wei et al. 2019 (PressLight).
+- Parameter sharing across cooperating agents: Gupta, Egorov and Kochenderfer 2017.
+- PPO: Schulman et al. 2017, via Stable-Baselines3 (MIT).
+- Point-queue links: Vickrey 1969.
+- Comparing controllers on identical random traffic (common random numbers): a standard simulation technique.
+
+Libraries: NumPy (BSD), PyTorch (BSD-3), Gymnasium (MIT), Stable-Baselines3 (MIT), Pillow (MIT-CMU), imageio (BSD-2).
+
+Code under the [MIT License](LICENSE).
