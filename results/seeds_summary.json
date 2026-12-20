@@ -1,0 +1,100 @@
+{
+ "light|fixed-time": {
+  "seeds": 5,
+  "delay_mean": 35.3306938899415,
+  "delay_sd": 0.0,
+  "ev_mean": 35.52924603174603,
+  "ev_sd": 0.0
+ },
+ "light|max-pressure": {
+  "seeds": 5,
+  "delay_mean": 33.687899923070326,
+  "delay_sd": 0.0,
+  "ev_mean": 32.44307539682539,
+  "ev_sd": 0.0
+ },
+ "light|max-pressure + pre-emption": {
+  "seeds": 5,
+  "delay_mean": 33.96706867732625,
+  "delay_sd": 0.0,
+  "ev_mean": 1.7701831501831484,
+  "ev_sd": 0.0
+ },
+ "light|learned (shared PPO)": {
+  "seeds": 5,
+  "delay_mean": 23.710969341172945,
+  "delay_sd": 0.3713019370723284,
+  "ev_mean": 1.5353879731379714,
+  "ev_sd": 0.1120270495119416
+ },
+ "medium|fixed-time": {
+  "seeds": 5,
+  "delay_mean": 41.06531794638743,
+  "delay_sd": 0.0,
+  "ev_mean": 39.19572649572649,
+  "ev_sd": 0.0
+ },
+ "medium|max-pressure": {
+  "seeds": 5,
+  "delay_mean": 41.149548344773315,
+  "delay_sd": 0.0,
+  "ev_mean": 38.24015262515262,
+  "ev_sd": 0.0
+ },
+ "medium|max-pressure + pre-emption": {
+  "seeds": 5,
+  "delay_mean": 41.73690395400997,
+  "delay_sd": 0.0,
+  "ev_mean": 3.4895833333333313,
+  "ev_sd": 0.0
+ },
+ "medium|learned (shared PPO)": {
+  "seeds": 5,
+  "delay_mean": 31.514932670388045,
+  "delay_sd": 0.5080369077561379,
+  "ev_mean": 3.305245726495725,
+  "ev_sd": 0.4885557702076709
+ },
+ "heavy|fixed-time": {
+  "seeds": 5,
+  "delay_mean": 67.35300423915719,
+  "delay_sd": 0.0,
+  "ev_mean": 58.236178266178264,
+  "ev_sd": 0.0
+ },
+ "heavy|max-pressure": {
+  "seeds": 5,
+  "delay_mean": 78.78899179347158,
+  "delay_sd": 0.0,
+  "ev_mean": 69.36854700854701,
+  "ev_sd": 0.0
+ },
+ "heavy|max-pressure + pre-emption": {
+  "seeds": 5,
+  "delay_mean": 77.26494134498347,
+  "delay_sd": 0.0,
+  "ev_mean": 18.009096459096458,
+  "ev_sd": 0.0
+ },
+ "heavy|learned (shared PPO)": {
+  "seeds": 5,
+  "delay_mean": 53.39932605817424,
+  "delay_sd": 0.5859277281667542,
+  "ev_mean": 11.79643559218559,
+  "ev_sd": 0.7691129799512574
+ },
+ "4x4 medium|max-pressure + pre-emption": {
+  "seeds": 5,
+  "delay_mean": 59.30471235918121,
+  "delay_sd": 0.0,
+  "ev_mean": 7.422332112332105,
+  "ev_sd": 0.0
+ },
+ "4x4 medium|learned (shared PPO)": {
+  "seeds": 5,
+  "delay_mean": 41.101654743050574,
+  "delay_sd": 0.415222374868844,
+  "ev_mean": 4.4179252136752085,
+  "ev_sd": 0.22324307584617528
+ }
+}
