@@ -1,0 +1,100 @@
+{
+ "light|fixed-time": {
+  "delay": 35.3306938899415,
+  "trips": 1545.6,
+  "ev_delay": 35.52924603174603,
+  "ev_max": 62.06666666666666,
+  "ev_stop_s": 528.4
+ },
+ "light|max-pressure": {
+  "delay": 33.687899923070326,
+  "trips": 1535.5,
+  "ev_delay": 32.44307539682539,
+  "ev_max": 87.49999999999999,
+  "ev_stop_s": 517.2
+ },
+ "light|max-pressure + pre-emption": {
+  "delay": 33.96706867732625,
+  "trips": 1536.5,
+  "ev_delay": 1.7701831501831484,
+  "ev_max": 5.999999999999998,
+  "ev_stop_s": 52.6
+ },
+ "light|learned (shared PPO)": {
+  "delay": 23.71956275834874,
+  "trips": 1571.4,
+  "ev_delay": 1.6908638583638567,
+  "ev_max": 7.2333333333333325,
+  "ev_stop_s": 53.8
+ },
+ "medium|fixed-time": {
+  "delay": 41.06531794638743,
+  "trips": 2290.3,
+  "ev_delay": 39.19572649572649,
+  "ev_max": 76.33333333333334,
+  "ev_stop_s": 605.0
+ },
+ "medium|max-pressure": {
+  "delay": 41.149548344773315,
+  "trips": 2311.5,
+  "ev_delay": 38.24015262515262,
+  "ev_max": 83.5,
+  "ev_stop_s": 562.3
+ },
+ "medium|max-pressure + pre-emption": {
+  "delay": 41.73690395400997,
+  "trips": 2284.1,
+  "ev_delay": 3.4895833333333313,
+  "ev_max": 17.866666666666664,
+  "ev_stop_s": 79.9
+ },
+ "medium|learned (shared PPO)": {
+  "delay": 31.808123220684372,
+  "trips": 2316.5,
+  "ev_delay": 4.097005494505494,
+  "ev_max": 17.166666666666664,
+  "ev_stop_s": 87.4
+ },
+ "heavy|fixed-time": {
+  "delay": 67.35300423915719,
+  "trips": 3018.7,
+  "ev_delay": 58.236178266178264,
+  "ev_max": 140.16666666666666,
+  "ev_stop_s": 847.9
+ },
+ "heavy|max-pressure": {
+  "delay": 78.78899179347158,
+  "trips": 3006.8,
+  "ev_delay": 69.36854700854701,
+  "ev_max": 172.86666666666665,
+  "ev_stop_s": 1000.1
+ },
+ "heavy|max-pressure + pre-emption": {
+  "delay": 77.26494134498347,
+  "trips": 3016.3,
+  "ev_delay": 18.009096459096458,
+  "ev_max": 67.8,
+  "ev_stop_s": 298.1
+ },
+ "heavy|learned (shared PPO)": {
+  "delay": 52.491773634824426,
+  "trips": 3033.4,
+  "ev_delay": 11.31980769230769,
+  "ev_max": 51.7,
+  "ev_stop_s": 190.5
+ },
+ "4x4 medium|max-pressure + pre-emption": {
+  "delay": 59.30471235918121,
+  "trips": 3026.4,
+  "ev_delay": 7.422332112332105,
+  "ev_max": 31.066666666666656,
+  "ev_stop_s": 144.6
+ },
+ "4x4 medium|learned (shared PPO)": {
+  "delay": 40.81527369622306,
+  "trips": 3031.2,
+  "ev_delay": 4.10521825396825,
+  "ev_max": 18.433333333333326,
+  "ev_stop_s": 97.6
+ }
+}

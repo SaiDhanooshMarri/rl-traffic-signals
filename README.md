@@ -64,6 +64,17 @@ What this shows:
   - Its ambulance input is a distance, not an on/off flag, so it can start serving an approach before the ambulance reaches the queue. I haven't yet measured how much of the gain comes from that.
 - **Generalisation:** the policy was trained only on 3 × 3 grids, yet it beats the baseline on a 4 × 4 grid. Each agent only sees its own corner of the city, so the policy carries over to bigger grids.
 
+**Is it luck? Five training seeds.** The table above is one trained policy. I trained four more from different random seeds and evaluated each on the same held-out rush hours (baselines have no randomness in training, so their spread is zero):
+
+| Traffic | Best baseline car delay | Learned car delay (5 seeds) | Pre-emption ambulance delay | Learned ambulance delay (5 seeds) |
+|---|---|---|---|---|
+| Light | 33.7 s | **23.7 ± 0.4 s** | 1.8 s | **1.5 ± 0.1 s** |
+| Medium | 41.1 s | **31.5 ± 0.5 s** | 3.5 s | **3.3 ± 0.5 s** |
+| Heavy | 67.4 s | **53.4 ± 0.6 s** | 18.0 s | **11.8 ± 0.8 s** |
+| 4 × 4 grid (unseen) | 59.3 s | **41.1 ± 0.4 s** | 7.4 s | **4.4 ± 0.2 s** |
+
+Every seed beats every baseline on car delay, with a spread under 1 s. On ambulance delay the learned policy is clearly ahead in heavy traffic and on the bigger grid; in light and medium traffic it is within noise of the hard pre-emption rule, so I'd call that a tie rather than a win. Full numbers: `results/seeds_summary.md`.
+
 Delay is the travel time minus the free-flow time. Cars still in the network at the end count with their delay so far.
 
 ## Honest limits
