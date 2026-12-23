@@ -1,6 +1,6 @@
 # Traffic Signals That Clear a Path
 
-**One learned policy runs every traffic light in a city grid. It cuts average car delay by about a quarter and gets ambulances through almost without stopping.**
+**One learned policy runs every traffic light in a city grid. It cuts average car delay by 21-30 % against the best baseline and gets ambulances through with only a few seconds of delay in light and medium traffic.**
 
 ![Same rush hour, max-pressure (left) vs the learned policy (right)](media/signals_compare.gif)
 
@@ -57,7 +57,7 @@ Traffic lights in most cities either run fixed timing plans or react to local qu
 | | **Learned** | **41.9 s** | **4.4 s** | **19.8 s** |
 
 What this shows:
-- **Everyday traffic:** the learned policy cuts mean car delay by 25-31 % compared with the best baseline at every traffic level.
+- **Everyday traffic:** the learned policy cuts mean car delay compared with the best baseline at every traffic level: 30 % in light, 24 % in medium and 21 % in heavy traffic.
 - **Ambulances:**
   - Without a pre-emption rule, an ambulance loses 30-70 s per trip, the same as any car.
   - The learned policy gets ambulances through slightly faster than the hard pre-emption rule (1.5-11.6 s vs 1.8-18.0 s), while it also cuts everyone else's delay.
@@ -97,7 +97,7 @@ sim.py         traffic model: grid, links, queues, spillback, signals, ambulance
 agents.py      multi-agent wrapper (all intersections share one policy), baselines, evaluation
 train.py       PPO training (resumable) and the comparison table
 render.py      side-by-side video of two controllers on the identical rush hour
-results/       comparison.json
+results/       comparison.json (main policy), comparison_seed1-4.json, seeds_summary
 runs/ppo/      trained policy (final.zip)
 media/         GIF and still
 videos/        full comparison video
