@@ -1,0 +1,10 @@
+{
+ "queue60_mae_learned": 0.29394909739494324,
+ "queue60_mae_persistence": 0.283700093626976,
+ "queue30_mae_learned": 0.23541782051324844,
+ "queue30_mae_persistence": 0.24999523907899857,
+ "turn_share_L1_learned": 0.34110939502716064,
+ "turn_share_L1_prior": 0.7433765828609467,
+ "inflow60_mae_learned": 0.9531236886978149,
+ "inflow60_mae_persistence": 1.2067351937294006
+}

@@ -6,6 +6,25 @@
 
 Traffic lights in most cities either run fixed timing plans or react to local queues. Neither of these knows an ambulance is coming unless a separate pre-emption system overrides it. This project trains a single policy that does both jobs: keep everyday traffic flowing, and open a corridor when an emergency vehicle approaches.
 
+## Second version: 64 junctions, cameras and an ambulance corridor
+
+![The signals hold green for an ambulance that the cameras have spotted](media/v2_ambulance_corridor.gif)
+
+The first version (below) uses a simple queue model. The second one, in [`v2/`](v2/README.md), moves individual vehicles through a city of 64 signalised junctions. A small network counts vehicles and spots ambulances in rendered camera images, and one shared policy runs all the signals.
+
+On 16 unseen rush hours per demand level, in seconds of delay (lower is better):
+
+| Controller | Normal demand | Ambulances | Heavy demand (+20 %) | Ambulances |
+|---|---|---|---|---|
+| Fixed-time (tuned) | 291 | 295 | 409 | 346 |
+| Max-pressure (tuned) | 97 | 99 | 155 | 148 |
+| Max-pressure + camera corridor | 97 | 22 | 154 | **39** |
+| **Learned policy + cameras + corridor** | **58** | **19** | **119** | 56 |
+
+I trained the policy three times to check it wasn't a lucky run. Each one beat tuned max-pressure in all 16 hours at both levels: 37-42 % less delay at normal demand and 20-28 % at heavy demand. In heavy traffic, max-pressure with the same corridor is still faster for ambulances. The images are rendered, not real footage; the [v2 README](v2/README.md) lists the other limits. Full film: [`videos/v2_city_traffic.mp4`](videos/v2_city_traffic.mp4).
+
+## First version
+
 | | |
 |---|---|
 | **Network** | 3 × 3 grid of signalised intersections, 200 m blocks (tested on 4 × 4 too) |
