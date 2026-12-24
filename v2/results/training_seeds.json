@@ -1,0 +1,102 @@
+{
+ "Normal mean_delay_s": {
+  "policies": [
+   57.593112500000004,
+   60.945475,
+   55.84683125
+  ],
+  "mean": 58.128472916666674,
+  "max_pressure": 96.73985625,
+  "max_pressure_corridor": 96.861375,
+  "hours_better": [
+   16,
+   16,
+   16
+  ],
+  "hours_better_than_corridor": [
+   16,
+   16,
+   16
+  ],
+  "cut_pct": [
+   40.46599330149407,
+   37.00065581811322,
+   42.27112442086144
+  ]
+ },
+ "Normal amb_delay_s": {
+  "policies": [
+   19.440475,
+   21.0280625,
+   19.717225
+  ],
+  "mean": 20.061920833333332,
+  "max_pressure": 98.87380625,
+  "max_pressure_corridor": 21.98615625,
+  "hours_better": [
+   16,
+   16,
+   16
+  ],
+  "hours_better_than_corridor": [
+   12,
+   11,
+   13
+  ],
+  "cut_pct": [
+   80.33809384171452,
+   78.73242338134425,
+   80.05819160016408
+  ]
+ },
+ "Heavy mean_delay_s": {
+  "policies": [
+   118.93938125,
+   123.51190625000001,
+   111.4617875
+  ],
+  "mean": 117.971025,
+  "max_pressure": 155.1219875,
+  "max_pressure_corridor": 153.7898125,
+  "hours_better": [
+   16,
+   16,
+   16
+  ],
+  "hours_better_than_corridor": [
+   16,
+   16,
+   16
+  ],
+  "cut_pct": [
+   23.32525957998056,
+   20.377563335436232,
+   28.14571983227071
+  ]
+ },
+ "Heavy amb_delay_s": {
+  "policies": [
+   55.8256625,
+   54.9548125,
+   49.6737375
+  ],
+  "mean": 53.484737499999994,
+  "max_pressure": 148.24240625,
+  "max_pressure_corridor": 39.14288125,
+  "hours_better": [
+   16,
+   16,
+   16
+  ],
+  "hours_better_than_corridor": [
+   5,
+   5,
+   6
+  ],
+  "cut_pct": [
+   62.341637651338374,
+   62.929087640872,
+   66.4915466791406
+  ]
+ }
+}
