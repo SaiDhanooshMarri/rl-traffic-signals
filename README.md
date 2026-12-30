@@ -142,3 +142,10 @@ All code is original. Ideas from others:
 Libraries: NumPy (BSD), PyTorch (BSD-3), Gymnasium (MIT), Stable-Baselines3 (MIT), Pillow (MIT-CMU), imageio (BSD-2).
 
 Code under the [MIT License](LICENSE).
+
+## Purpose and disclaimer
+
+This is a personal learning and research project. It is not a product and is not affiliated with any company, city, traffic authority or university.
+
+- **Simulation only.** Nothing here has been tested or approved for use on real roads. Please do not rely on it for real traffic-signal or emergency-vehicle decisions, or for any safety or medical decision.
+- **Third-party work.** The code is my own. The libraries it uses belong to their authors and keep their own licences, listed above. Product names and trademarks belong to their owners, who do not sponsor or endorse this project.
