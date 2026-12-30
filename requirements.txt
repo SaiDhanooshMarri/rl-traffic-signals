@@ -4,3 +4,6 @@ stable-baselines3
 torch
 imageio[ffmpeg]
 pillow
+jax>=0.9.2      # v2 simulator and training; for an NVIDIA GPU use jax[cuda12]
+flax>=0.12.6    # v2 networks
+optax>=0.2.9    # v2 optimisers
