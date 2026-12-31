@@ -23,6 +23,31 @@ On 16 unseen rush hours per demand level, in seconds of delay (lower is better):
 
 I trained the policy three times to check it wasn't a lucky run. Each one beat tuned max-pressure in all 16 hours at both levels: 37-42 % less delay at normal demand and 20-28 % at heavy demand. In heavy traffic, max-pressure with the same corridor is still faster for ambulances. The images are rendered, not real footage; the [v2 README](v2/README.md) lists the other limits. Full film: [`videos/v2_city_traffic.mp4`](videos/v2_city_traffic.mp4).
 
+## Seattle signals: seven scripted controllers on the Seattle waterfront streets
+
+The next step moves the lights onto real street shapes: about 26 signalised junctions of a Seattle waterfront street network, with people at the crossings. Today every light there runs one city-wide fixed plan (44 s cycle, 2 phases). A scripted safety layer enforces minimum green 8 s, yellow 3 s, all-red 1 s, a 45 s maximum green, a spillback guard and the people's walk interval; the controllers only choose "keep" or "switch".
+
+The learned controller is not ready: its pre-check failed (entropy 0.17 vs > 0.2 needed, switch share 0.13 vs >= 0.15, busy cars served 1128 vs >= 1360), so the policy learned to mostly "keep" the current green and was not taken to the test. This round therefore compares only the scripted controllers. Each family was tuned on its own seeds (1000-1005), and the best one was fixed before any test seed was run. The test used 32 unseen seeds (4000-4031) per demand level, each for 3600 s.
+
+Delay of all cars in seconds (lower is better), then cars served:
+
+| Controller | Normal | Served | Busy | Served |
+|---|---|---|---|---|
+| Today's fixed plan | 79.2 | 39440 | 111.8 | 57772 |
+| Webster fixed time | 77.2 | 39941 | 106.6 | 58932 |
+| Green wave | 81.9 | 38618 | 112.8 | 57298 |
+| Vehicle-actuated | 148.4 | 37932 | 947.8 | 13410 |
+| SOTL | 88.5 | 44677 | 1206.4 | 11815 |
+| Max-pressure | 65.5 | 44839 | 765.4 | 18303 |
+| **Max-pressure + spillback guard** | **52.7** | **47494** | **98.3** | **62462** |
+
+- **Max-pressure + spillback guard wins at both levels.** Against today's plan, paired by seed: normal -26.5 s (-33.5 %, 95 % interval [-29.5, -23.6], p 3e-18), 20 % more cars served, half the stuck cars. Busy -13.5 s (-12.1 %, [-25.3, -1.7], p 0.027), 8 % more cars served. People's wait stays within 1.10x of today's plan (14.2 vs 14.0 s and 14.4 vs 13.9 s). It serves the side with the longer queue and never gives green to a side that cannot drain into a full exit, so it does not feed the spillback jams.
+- **The other adaptive controllers jam at busy.** Vehicle-actuated, SOTL and plain max-pressure serve only 20-32 % of today's cars, even with the 45 s maximum green and the spillback guard in the safety layer.
+- **Stuck cars stay high at busy** for every controller (3600-5500 cars stuck for more than 60 s).
+- **Car-person contacts.** Max-pressure + guard had 5 at busy (0 at normal; today's plan 0 and 0). I replayed both worlds, and both reproduce the test run exactly. The signal state was correct at every contact: the other phase was red, no walk signal overlapped a conflicting green, and yellow and all-red were kept. In one world, four of the counts are a single car stuck in the junction box for over 80 s (its exit was full) and one person who crossed legally and brushed past it. The counter adds a new contact each time the gap goes back over 0.25 m. In the other world, a person who had been walking round standing cars for 33 s touched one. So these are an artefact of spillback in the simulator plus repeat counting, not a safety-layer fault. The other controllers' contacts were not examined one by one, because a Webster world did not reproduce on the laptop.
+
+This is a description of one tuned comparison, not a pass/fail claim for a learned controller; the next learned check will use new test seeds (5000-5031). Result files: [`seattle/results/`](seattle/results/) (full test table, tuning pick, contact replays).
+
 ## First version
 
 | | |
@@ -120,6 +145,7 @@ results/       comparison.json (main policy), comparison_seed1-4.json, seeds_sum
 runs/ppo/      trained policy (final.zip)
 media/         GIF and still
 videos/        full comparison video
+seattle/results/  Seattle round: test table, tuning pick, car-person contact replays
 ```
 
 ```
