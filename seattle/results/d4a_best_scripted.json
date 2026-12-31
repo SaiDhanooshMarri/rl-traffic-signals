@@ -1,0 +1,51 @@
+{
+ "ctrl": "mpg",
+ "setting": "0,8",
+ "delay_all": 75.25090563856186,
+ "served": 9051,
+ "ok": true,
+ "families": [
+  {
+   "ctrl": "webster",
+   "setting": "0.4,0.8",
+   "delay_all": 96.79759272974115,
+   "served": 7986,
+   "ok": true
+  },
+  {
+   "ctrl": "wave",
+   "setting": "8,x,0",
+   "delay_all": 102.45577523664218,
+   "served": 7688,
+   "ok": true
+  },
+  {
+   "ctrl": "actuated",
+   "setting": "15,35",
+   "delay_all": 246.11029348345767,
+   "served": 6632,
+   "ok": false
+  },
+  {
+   "ctrl": "sotl",
+   "setting": "20,4",
+   "delay_all": 190.95683609291575,
+   "served": 6652,
+   "ok": false
+  },
+  {
+   "ctrl": "mp",
+   "setting": "0,12,1",
+   "delay_all": 157.18649867135974,
+   "served": 7350,
+   "ok": false
+  },
+  {
+   "ctrl": "mpg",
+   "setting": "0,8",
+   "delay_all": 75.25090563856186,
+   "served": 9051,
+   "ok": true
+  }
+ ]
+}

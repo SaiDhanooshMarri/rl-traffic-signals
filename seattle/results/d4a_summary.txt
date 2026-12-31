@@ -1,0 +1,5 @@
+D4-A WINNER (rule fixed before the test): max-pressure + guard 0,8; on the test seeds it meets served >= 0.97 x and people wait <= 1.10 x today's plan at both levels
+normal: max-pressure + guard - today's plan delay_all -26.52 s (-33.5 %), 95 % interval [-29.46, -23.59], paired t-test p = 2.9e-18; served 47494 vs 39440, stuck 317 vs 663, people wait 14.19 vs 13.96 s
+normal table (delay_all / served / stuck / people wait): fixed 79/39440/663/14.0; webster 77/39941/260/14.0; wave 82/38618/232/14.0; actuated 148/37932/1269/19.4; sotl 88/44677/511/21.7; mp 66/44839/489/16.5; mpg 53/47494/317/14.2
+busy: max-pressure + guard - today's plan delay_all -13.50 s (-12.1 %), 95 % interval [-25.33, -1.67], paired t-test p = 0.027; served 62462 vs 57772, stuck 5413 vs 5517, people wait 14.39 vs 13.93 s
+busy table (delay_all / served / stuck / people wait): fixed 112/57772/5517/13.9; webster 107/58932/3730/13.8; wave 113/57298/3666/13.8; actuated 948/13410/3954/22.5; sotl 1206/11815/3620/25.6; mp 765/18303/4043/23.9; mpg 98/62462/5413/14.4
