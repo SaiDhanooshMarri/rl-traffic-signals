@@ -23,30 +23,32 @@ On 16 unseen rush hours per demand level, in seconds of delay (lower is better):
 
 I trained the policy three times to check it wasn't a lucky run. Each one beat tuned max-pressure in all 16 hours at both levels: 37-42 % less delay at normal demand and 20-28 % at heavy demand. In heavy traffic, max-pressure with the same corridor is still faster for ambulances. The images are rendered, not real footage; the [v2 README](v2/README.md) lists the other limits. Full film: [`videos/v2_city_traffic.mp4`](videos/v2_city_traffic.mp4).
 
-## Seattle signals: seven scripted controllers on the Seattle waterfront streets
+## Seattle signals: seven hand-written controllers on the Seattle waterfront streets
 
-The next step moves the lights onto real street shapes: about 26 signalised junctions of a Seattle waterfront street network, with people at the crossings. Today every light there runs one city-wide fixed plan (44 s cycle, 2 phases). A scripted safety layer enforces minimum green 8 s, yellow 3 s, all-red 1 s, a 45 s maximum green, a spillback guard and the people's walk interval; the controllers only choose "keep" or "switch".
+**Correction, 2 January 2027.** The first numbers in this section (31 December) came from a simulator with a fault: two cars could each keep a way through a junction that they no longer needed, and block each other for good. I repaired it, together with cars that changed lane towards a person, and ran the whole comparison again with new tuning and new test worlds. The table below replaces the old one. The main result stands; the old numbers are kept in [`seattle/results/first_round/`](seattle/results/first_round/).
 
-The learned controller is not ready: its pre-check failed (entropy 0.17 vs > 0.2 needed, switch share 0.13 vs >= 0.15, busy cars served 1128 vs >= 1360), so the policy learned to mostly "keep" the current green and was not taken to the test. This round therefore compares only the scripted controllers. Each family was tuned on its own seeds (1000-1005), and the best one was fixed before any test seed was run. The test used 32 unseen seeds (4000-4031) per demand level, each for 3600 s.
+The lights stand on real street shapes: about 26 signalised junctions of a Seattle waterfront street network, with people at the crossings. In this comparison, "today's plan" is one city-wide fixed plan (44 s cycle, 2 phases). A safety layer enforces minimum green 8 s, yellow 3 s, all-red 1 s, a 45 s maximum green, a spillback guard and the people's walk interval; the controllers only choose "keep" or "switch". Each controller was tuned on worlds 1000-1005, then all seven ran once on 32 unseen worlds (7000-7031) per traffic level, 3600 s each.
 
-Delay of all cars in seconds (lower is better), then cars served:
+Delay of all cars in seconds (lower is better), cars served, and worlds that ended in a jam (fewer than 70 % of the cars that today's plan serves in the same world):
 
-| Controller | Normal | Served | Busy | Served |
-|---|---|---|---|---|
-| Today's fixed plan | 79.2 | 39440 | 111.8 | 57772 |
-| Webster fixed time | 77.2 | 39941 | 106.6 | 58932 |
-| Green wave | 81.9 | 38618 | 112.8 | 57298 |
-| Vehicle-actuated | 148.4 | 37932 | 947.8 | 13410 |
-| SOTL | 88.5 | 44677 | 1206.4 | 11815 |
-| Max-pressure | 65.5 | 44839 | 765.4 | 18303 |
-| **Max-pressure + spillback guard** | **52.7** | **47494** | **98.3** | **62462** |
+| Controller | Normal: delay | Served | Jams | Busy: delay | Served | Jams |
+|---|---|---|---|---|---|---|
+| Today's fixed plan | 76.8 | 40086 | 0 | 106.4 | 59044 | 0 |
+| Webster fixed time | 77.4 | 39857 | 0 | 106.2 | 59083 | 0 |
+| Green wave | 80.0 | 39300 | 0 | 108.8 | 58185 | 0 |
+| Vehicle-actuated | 83.7 | 45274 | 4 | 844.6 | 19638 | 28 |
+| SOTL | 64.6 | 45527 | 1 | 670.8 | 25948 | 25 |
+| Max-pressure | 58.5 | 45737 | 1 | 555.5 | 27134 | 27 |
+| **Max-pressure + spillback guard** | **52.7** | **47569** | **0** | **87.0** | **65956** | **0** |
 
-- **Max-pressure + spillback guard wins at both levels.** Against today's plan, paired by seed: normal -26.5 s (-33.5 %, 95 % interval [-29.5, -23.6], p 3e-18), 20 % more cars served, half the stuck cars. Busy -13.5 s (-12.1 %, [-25.3, -1.7], p 0.027), 8 % more cars served. People's wait stays within 1.10x of today's plan (14.2 vs 14.0 s and 14.4 vs 13.9 s). It serves the side with the longer queue and never gives green to a side that cannot drain into a full exit, so it does not feed the spillback jams.
-- **The other adaptive controllers jam at busy.** Vehicle-actuated, SOTL and plain max-pressure serve only 20-32 % of today's cars, even with the 45 s maximum green and the spillback guard in the safety layer.
-- **Stuck cars stay high at busy** for every controller (3600-5500 cars stuck for more than 60 s).
-- **Car-person contacts.** Max-pressure + guard had 5 at busy (0 at normal; today's plan 0 and 0). I replayed both worlds, and both reproduce the test run exactly. The signal state was correct at every contact: the other phase was red, no walk signal overlapped a conflicting green, and yellow and all-red were kept. In one world, four of the counts are a single car stuck in the junction box for over 80 s (its exit was full) and one person who crossed legally and brushed past it. The counter adds a new contact each time the gap goes back over 0.25 m. In the other world, a person who had been walking round standing cars for 33 s touched one. So these are an artefact of spillback in the simulator plus repeat counting, not a safety-layer fault. The other controllers' contacts were not examined one by one, because a Webster world did not reproduce on the laptop.
+- **Max-pressure + spillback guard wins at both levels, in all 32 worlds of each.** Against today's plan, paired by world: normal -24.2 s (-31.4 %, 95 % interval [-25.2, -23.1]) with 19 % more cars served, busy -19.4 s (-18.2 %, [-20.7, -18.0]) with 12 % more cars served. People wait 14.3 against 13.9 s, and 14.1 against 13.9 s. It serves the side with the longer queue and never gives green to a side that cannot drain into a full exit.
+- **The other adaptive controllers still jam in busy traffic**, in 25 to 28 of 32 worlds. So the fault was not the only reason: without the guard they fill junctions that cannot empty.
+- **Stuck cars stay high at busy** for every controller (3900-6000 cars that stood for more than 60 s).
+- **Contacts.** No car hit a car and nobody drove through red. Car-person contacts: none for the winner, the fixed plans and the green wave; at busy 8 for SOTL, 5 for vehicle-actuated and 2 for max-pressure.
 
-This is a description of one tuned comparison, not a pass/fail claim for a learned controller; the next learned check will use new test seeds (5000-5031). Result files: [`seattle/results/`](seattle/results/) (full test table, tuning pick, contact replays).
+**How far to trust the simulator.** Before this run I gave the repaired version an acceptance test on 64 new worlds. It had no contact in 640 runs, but 5 traffic jams in the 512 runs with adaptive lights, where I had allowed 4, so it did not pass by my own rule. I looked at all five: every blocking car really stood in the junction, so they are gridlock and not the old fault. That is why the table counts jams. It is a simulation, not a measurement of Seattle's traffic.
+
+**No learned controller here yet.** The policy trained on the old simulator learned to keep the current green most of the time and failed its check, so it was never tested. Training on the repaired simulator comes next. Result files: [`seattle/results/`](seattle/results/).
 
 ## First version
 
@@ -145,7 +147,7 @@ results/       comparison.json (main policy), comparison_seed1-4.json, seeds_sum
 runs/ppo/      trained policy (final.zip)
 media/         GIF and still
 videos/        full comparison video
-seattle/results/  Seattle round: test table, tuning pick, car-person contact replays
+seattle/results/  Seattle round: test table, every test run, jam counts; first_round/ holds the withdrawn numbers
 ```
 
 ```
@@ -174,4 +176,4 @@ Code under the [MIT License](LICENSE).
 This is a personal learning and research project. It is not a product and is not affiliated with any company, city, traffic authority or university.
 
 - **Simulation only.** Nothing here has been tested or approved for use on real roads. Please do not rely on it for real traffic-signal or emergency-vehicle decisions, or for any safety or medical decision.
-- **Third-party work.** The code is my own. The libraries it uses belong to their authors and keep their own licences, listed above. Product names and trademarks belong to their owners, who do not sponsor or endorse this project.
+- **Third-party work.** The code is my own. The libraries it uses belong to their authors and keep their own licences, listed above and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Product names and trademarks belong to their owners, who do not sponsor or endorse this project.
